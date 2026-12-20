@@ -26,7 +26,8 @@ export function HomeRedesign(){
   return <main>
     <section className="home-hero"><div className="container home-hero-inner">
       <div className="home-hero-copy"><span className="home-kicker"><i/> RAJ ELECTRONICS · AZAMGARH</span>
-        <h1>Electronics for every idea,<br/><em>right here.</em></h1>
+        <h1 className="home-brand-title">RAJ<br/>ELECTRONICS</h1>
+        <h2 className="home-hero-tagline">Electronics for every idea,<br/><em>right here.</em></h2>
         <p>Explore components, devices and everyday accessories from your neighbourhood electronics store.</p>
         <div className="home-hero-actions"><a className="button button-primary" href="#collection">Browse products <ArrowRight size={16}/></a><a className="button button-quiet" href="#home-contact">Visit our store</a></div>
         <div className="home-local-note"><span>आपका भरोसेमंद इलेक्ट्रॉनिक्स स्टोर</span><i/> Local service · Helpful advice · In-store enquiries</div>
