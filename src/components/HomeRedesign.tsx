@@ -3,6 +3,7 @@ import { ArrowRight, CircuitBoard, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getCategories, getProducts, getSettings } from '../services/catalogue';
 import { imageUrl } from '../lib/supabase';
+import { storeDirections } from '../lib/storeDirections';
 import type { Category, Product, ShopSettings } from '../types';
 
 export function HomeRedesign(){
@@ -29,7 +30,7 @@ export function HomeRedesign(){
         <h1 className="home-brand-title">RAJ<br/>ELECTRONICS</h1>
         <h2 className="home-hero-tagline">Electronics for every idea,<br/><em>right here.</em></h2>
         <p>Explore components, devices and everyday accessories from your neighbourhood electronics store.</p>
-        <div className="home-hero-actions"><a className="button button-primary" href="#collection">Browse products <ArrowRight size={16}/></a><a className="button button-quiet" href="#home-contact">Visit our store</a></div>
+        <div className="home-hero-actions"><a className="button button-primary" href="#collection">Browse products <ArrowRight size={16}/></a><a className="button button-quiet" href={storeDirections(settings)} target="_blank" rel="noreferrer">Visit our store</a></div>
         <div className="home-local-note"><span>आपका भरोसेमंद इलेक्ट्रॉनिक्स स्टोर</span><i/> Local service · Helpful advice · In-store enquiries</div>
       </div>
       <div className="home-hero-panel"><span className="hero-panel-mark"><CircuitBoard size={35}/></span><span className="eyebrow">YOUR LOCAL ELECTRONICS STORE</span><strong>Good products.<br/>People you can ask.</strong><span className="hero-panel-rule"/><small>{settings?.address||'Azamgarh, Uttar Pradesh'}</small></div>
