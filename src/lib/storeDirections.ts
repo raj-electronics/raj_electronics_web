@@ -1,10 +1,9 @@
 import type { ShopSettings } from '../types';
 
-const fallbackAddress='Bypass Road, near Swatik Lodge, Bawali More, Civil Lines, Azamgarh, Uttar Pradesh 276001';
+const shopDestination='Raj Electronics, near Swatik Lodge, Life Line Chauraha, Azamgarh 276001, Uttar Pradesh, India';
 
 export function storeDirections(settings?:ShopSettings|null){
-  const address=settings?.address?.trim();
-  if(address)return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
-  if(settings?.google_maps_url)return settings.google_maps_url;
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(fallbackAddress)}`;
+  const shopName=settings?.shop_name?.trim()||'Raj Electronics';
+  const destination=shopDestination.replace(/^Raj Electronics/,shopName);
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
 }
